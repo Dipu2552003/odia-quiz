@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Odisha Quest — Quiz</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app" aria-live="polite">
+      <!-- Background is applied through CSS using the assets/bg.png; also set via inline style fallback in JS -->
+      <div class="overlay" aria-hidden="true"></div>
+
+      <main class="container" role="main">
+        <!-- Heading area with animated odia.png -->
+        <header class="hero" role="banner">
+          <img
+            src="assets/odia.png"
+            alt="Odisha Quest"
+            class="odia-heading"
+            id="odiaHeading"
+          />
+          <h1 class="visually-hidden">Odisha Quest — Discover the Heritage</h1>
+          <p class="subtitle">
+            Test your knowledge of Odisha — culture, temples, dance and more.
+          </p>
+          <div class="cta-row">
+            <button id="startBtn" class="btn primary">Start Quiz</button>
+            <button id="learnBtn" class="btn ghost">Learn More</button>
+          </div>
+        </header>
+
+        <!-- Quiz area (hidden initially) -->
+        <section class="quiz card hidden" id="quizSection" aria-hidden="true">
+          <div class="quiz-header">
+            <div class="progress" aria-hidden="true">
+              <div
+                id="progressBar"
+                class="progress-bar"
+                style="width: 0%"
+              ></div>
+            </div>
+            <div class="q-meta">
+              <span id="qIndex">Question 1</span>
+              <span id="qTotal">/ 1</span>
+            </div>
+          </div>
+
+          <article class="question-block" id="questionBlock" tabindex="0">
+            <h2 id="questionText">Question text</h2>
+            <ul id="optionsList" class="options" role="list">
+              <!-- Options inserted here -->
+            </ul>
+          </article>
+
+          <div class="quiz-footer">
+            <button
+              id="prevBtn"
+              class="btn ghost disabled"
+              aria-disabled="true"
+            >
+              Previous
+            </button>
+            <button
+              id="nextBtn"
+              class="btn primary disabled"
+              aria-disabled="true"
+            >
+              Next
+            </button>
+          </div>
+        </section>
+
+        <!-- Results area -->
+        <section
+          class="results card hidden"
+          id="resultsSection"
+          aria-hidden="true"
+        >
+          <div id="resultBadge" class="result-badge"></div>
+          <h2 id="resultText">You scored X/Y</h2>
+          <p id="resultMessage"></p>
+          <div class="cta-row">
+            <button id="retryBtn" class="btn primary">Try Again</button>
+            <button id="shareBtn" class="btn ghost">Share</button>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <small>Inspired by the timeless heritage of Odisha</small>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
